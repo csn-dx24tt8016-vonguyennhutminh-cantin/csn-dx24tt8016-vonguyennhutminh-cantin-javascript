@@ -16,7 +16,8 @@
 | Email sinh viên | 170124086@rdi.tvu.vn |
 | Email liên hệ | nhutminhv2@gmail.com |
 | Số điện thoại | 0933031519 |
-| Repository | [Repo đồ án](https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin) |
+| Repository | [Repo đồ án](https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs) |
+| Bản chạy thử | [Xem website](https://csn-dx24tt8016-vonguyennhutminh-cantin.github.io/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs/src/) |
 | Trạng thái | Đã hoàn thành bản mẫu giao diện, dữ liệu lưu trên trình duyệt |
 
 ## 2. Giới thiệu
@@ -37,9 +38,9 @@ HTML5, CSS3, JavaScript. Dữ liệu lưu bằng localStorage. [Cập nhật n�
 
 ## 5. Cách chạy
 
-1. Tải mã nguồn: `git clone https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin.git`
-2. Mở file `https://csn-dx24tt8016-vonguyennhutminh-cantin.github.io/csn-dx24tt8016-vonguyennhutminh-cantin/src/` bằng trình duyệt.
-3. [csn-dx24tt8016-vonguyennhutminh-cantin-nodejs.]
+1. Tải mã nguồn: `git clone https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs.git`
+2. Mở file `src/index.html` bằng trình duyệt.
+3. Hoặc xem bản chạy thử trực tuyến tại link ở mục 1.
 
 ## 6. Cấu trúc thư mục
 
