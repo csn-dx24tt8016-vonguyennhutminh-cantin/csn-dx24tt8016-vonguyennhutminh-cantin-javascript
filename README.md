@@ -10,9 +10,9 @@
 | Môn học | Thực tập đồ án cơ sở ngành |
 | Sinh viên thực hiện | Võ Nguyễn Nhựt Minh |
 | Mã số sinh viên | 170124086 |
-| Lớp | [DX24TT8016] |
+| Lớp | DX24TT8016 |
 | Chuyên ngành | Công nghệ thông tin |
-| Giảng viên hướng dẫn | [TS. Nguyễn Nhứt Lam] |
+| Giảng viên hướng dẫn | TS. Nguyễn Nhứt Lam |
 | Email sinh viên | 170124086@rdi.tvu.vn |
 | Email liên hệ | nhutminhv2@gmail.com |
 | Số điện thoại | 0933031519 |
