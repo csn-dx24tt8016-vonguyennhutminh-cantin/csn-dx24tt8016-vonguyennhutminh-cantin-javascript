@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thực đơn căn tin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2b27;--mute:#66726d;--line:#e0dacb;--board:#1f3a34;--board-ink:#f4efe0;--accent:#f0b73a;--accent-ink:#2b2100;--danger:#b3372a;--sage:#dbe8dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a18;--card:#1a2522;--ink:#ece8dc;--mute:#9aa8a2;--line:#2c3a36;--board:#0d1d19;--board-ink:#f4efe0;--sage:#24362f;--danger:#ef8a7c}}
+:root[data-theme="dark"]{--bg:#121a18;--card:#1a2522;--ink:#ece8dc;--mute:#9aa8a2;--line:#2c3a36;--board:#0d1d19;--board-ink:#f4efe0;--sage:#24362f;--danger:#ef8a7c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{background:var(--board);color:var(--board-ink);padding:28px 20px 22px}
+.wrap{max-width:1200px;margin:0 auto}
+h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sub{margin:6px 0 0;opacity:.8;font-size:.95rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav b{min-width:170px;text-align:center;font-weight:700}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header button{background:transparent;color:var(--board-ink);border-color:#ffffff40}
+header button:hover{background:#ffffff18}
+.primary{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1200px;margin:0 auto;padding:22px 16px 60px}
+.stats{color:var(--mute);margin:0 0 16px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.day.today{border:2px solid var(--accent)}
+.day h2{margin:0;font-size:1.1rem;display:flex;justify-content:space-between;align-items:baseline}
+.day h2 small{font-weight:400;color:var(--mute);font-size:.85rem}
+.meal{font-size:.82rem;font-weight:700;color:var(--mute);margin:6px 0 2px}
+.dish{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;background:var(--sage);border-radius:8px;margin-bottom:6px}
+.dish .nm{flex:1;min-width:0}
+.dish .nm b{display:block;font-weight:500;overflow-wrap:anywhere}
+.dish .nm small{color:var(--mute)}
+.price{font-weight:700;white-space:nowrap}
+.act{display:flex;gap:4px}
+.act button{padding:2px 7px;font-size:.8rem}
+.act .del{color:var(--danger)}
+.empty{color:var(--mute);font-size:.9rem;font-style:italic}
+.add{margin-top:auto;border-style:dashed;width:100%}
+.student .act,.student .add{display:none}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(420px,92vw);padding:22px}
+dialog::backdrop{background:#0008}
+label{display:block;font-size:.88rem;font-weight:500;margin-top:12px}
+input,select{font:inherit;width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.fb{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.err{color:var(--danger);font-size:.85rem;min-height:1.2em;margin:8px 0 0}
+@media print{header .nav~.tools,.tools,.act,.add{display:none!important}header{background:none;color:#000;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Thực đơn căn tin</h1>
+<p class="sub">Lên món theo tuần, chỉnh giá và in thực đơn dán trước cửa căn tin.</p>
+<div class="bar">
+<div class="nav"><button id="prev" aria-label="Tuần trước">‹ Trước</button><b id="range"></b><button id="next" aria-label="Tuần sau">Sau ›</button><button id="now">Tuần này</button></div>
+<div class="tools"><button id="copy">Sao chép từ tuần trước</button><button id="mode">Chế độ học sinh</button><button id="print" class="primary">In thực đơn</button></div>
+</div></div></header>
+<main><p class="stats" id="stats"></p><div class="grid" id="grid"></div></main>
+
+<dialog id="dlg"><form id="f">
+<h3 id="dt" style="margin:0">Thêm món</h3>
+<label>Tên món<input id="fn" required maxlength="60" placeholder="Ví dụ: Cơm gà xối mỡ"></label>
+<div class="row"><label>Giá (đồng)<input id="fp" type="number" min="0" step="500" required placeholder="25000"></label>
+<label>Bữa<select id="fm"><option>Sáng</option><option selected>Trưa</option><option>Xế</option></select></label></div>
+<label>Ghi chú (dị ứng, món chay…)<input id="fo" maxlength="60" placeholder="Có đậu phộng"></label>
+<p class="err" id="fe"></p>
+<div class="fb"><button type="button" id="fc">Hủy</button><button class="primary" type="submit">Lưu món</button></div>
+</form></dialog>
+
+<script>
+var KEY="canteen-menu-v1",DAYS=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"],MEALS=["Sáng","Trưa","Xế"];
+var data={},off=0,student=false,edit=null;
+function load(){try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){data={}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function monday(o){var d=new Date();d.setHours(0,0,0,0);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w+o*7);return d}
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmt(d){return d.getDate()+"/"+(d.getMonth()+1)}
+function vnd(n){return Number(n).toLocaleString("vi-VN")+"đ"}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function week(){var k=key(monday(off));if(!data[k])data[k]=[[],[],[],[],[],[]];return data[k]}
+function seed(){if(Object.keys(data).length)return;var k=key(monday(0));
+var s=[["Cơm gà xối mỡ",30000,"Trưa",""],["Canh rau củ",8000,"Trưa","Món chay"],["Bánh mì trứng",15000,"Sáng",""],["Sữa đậu nành",8000,"Xế","Có đậu nành"]];
+data[k]=[0,1,2,3,4,5].map(function(i){return s.map(function(x){return {id:uid(),name:x[0],price:x[1],meal:x[2],note:x[3]}}).slice(0,i%2?3:4)});save()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+var m=monday(off),end=new Date(m);end.setDate(m.getDate()+5);
+document.getElementById("range").textContent=fmt(m)+" – "+fmt(end)+"/"+end.getFullYear();
+var w=week(),total=0,tk=key(new Date(new Date().setHours(0,0,0,0))),h="";
+for(var i=0;i<6;i++){var d=new Date(m);d.setDate(m.getDate()+i);total+=w[i].length;
+h+='<section class="day'+(key(d)===tk?" today":"")+'"><h2>'+DAYS[i]+'<small>'+fmt(d)+'</small></h2>';
+if(!w[i].length)h+='<p class="empty">Chưa có món nào.</p>';
+MEALS.forEach(function(ml){var l=w[i].filter(function(x){return x.meal===ml});if(!l.length)return;
+h+='<div class="meal">Bữa '+ml.toLowerCase()+'</div>';
+l.forEach(function(x){h+='<div class="dish"><div class="nm"><b>'+esc(x.name)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><span class="price">'+vnd(x.price)+'</span><span class="act"><button data-e="'+i+':'+x.id+'" aria-label="Sửa '+esc(x.name)+'">Sửa</button><button class="del" data-d="'+i+':'+x.id+'" aria-label="Xóa '+esc(x.name)+'">Xóa</button></span></div>'})});
+h+='<button class="add" data-a="'+i+'">+ Thêm món</button></section>'}
+document.getElementById("grid").innerHTML=h;
+document.body.classList.toggle("student",student);
+document.getElementById("mode").textContent=student?"Quay lại chỉnh sửa":"Chế độ học sinh";
+document.getElementById("stats").textContent=total?total+" món trong tuần này.":"Tuần này chưa có món nào. Bấm “Thêm món” ở từng ngày hoặc sao chép từ tuần trước."}
+var dlg=document.getElementById("dlg");
+function open_(day,item){edit={day:day,id:item?item.id:null};
+document.getElementById("dt").textContent=item?"Sửa món":"Thêm món – "+DAYS[day];
+document.getElementById("fn").value=item?item.name:"";document.getElementById("fp").value=item?item.price:"";
+document.getElementById("fm").value=item?item.meal:"Trưa";document.getElementById("fo").value=item?item.note:"";
+document.getElementById("fe").textContent="";dlg.showModal();document.getElementById("fn").focus()}
+document.getElementById("grid").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var w=week(),p;
+if(b.dataset.a!==undefined)open_(+b.dataset.a,null);
+else if(b.dataset.e){p=b.dataset.e.split(":");open_(+p[0],w[+p[0]].filter(function(x){return x.id===p[1]})[0])}
+else if(b.dataset.d){p=b.dataset.d.split(":");if(confirm("Xóa món này khỏi thực đơn?")){w[+p[0]]=w[+p[0]].filter(function(x){return x.id!==p[1]});save();render()}}});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+var n=document.getElementById("fn").value.trim(),p=+document.getElementById("fp").value;
+if(!n){document.getElementById("fe").textContent="Nhập tên món.";return}
+if(!(p>=0)||document.getElementById("fp").value===""){document.getElementById("fe").textContent="Nhập giá hợp lệ.";return}
+var w=week(),o={id:edit.id||uid(),name:n,price:p,meal:document.getElementById("fm").value,note:document.getElementById("fo").value.trim()};
+if(edit.id){w[edit.day]=w[edit.day].map(function(x){return x.id===edit.id?o:x})}else w[edit.day].push(o);
+save();dlg.close();render()});
+document.getElementById("fc").onclick=function(){dlg.close()};
+document.getElementById("prev").onclick=function(){off--;render()};
+document.getElementById("next").onclick=function(){off++;render()};
+document.getElementById("now").onclick=function(){off=0;render()};
+document.getElementById("mode").onclick=function(){student=!student;render()};
+document.getElementById("print").onclick=function(){window.print()};
+document.getElementById("copy").onclick=function(){var pk=key(monday(off-1)),w=week();
+var has=w.some(function(d){return d.length});
+if(!data[pk]||!data[pk].some(function(d){return d.length})){alert("Tuần trước chưa có thực đơn để sao chép.");return}
+if(has&&!confirm("Tuần này đã có món. Thêm các món của tuần trước vào?"))return;
+data[pk].forEach(function(d,i){d.forEach(function(x){w[i].push({id:uid(),name:x.name,price:x.price,meal:x.meal,note:x.note})})});save();render()};
+load();seed();render();
+</script>
+</body>
+</html>
