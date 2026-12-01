@@ -38,8 +38,8 @@ HTML5, CSS3, JavaScript. Dữ liệu lưu bằng localStorage. [Cập nhật n�
 ## 5. Cách chạy
 
 1. Tải mã nguồn: `git clone https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin.git`
-2. Mở file `src/index.html` bằng trình duyệt.
-3. [Thêm bước cài đặt nếu có máy chủ hoặc cơ sở dữ liệu.]
+2. Mở file `https://csn-dx24tt8016-vonguyennhutminh-cantin.github.io/csn-dx24tt8016-vonguyennhutminh-cantin/src/` bằng trình duyệt.
+3. [csn-dx24tt8016-vonguyennhutminh-cantin-nodejs.]
 
 ## 6. Cấu trúc thư mục
 
