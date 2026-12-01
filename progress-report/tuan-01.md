@@ -1,7 +1,7 @@
 # Báo cáo tiến độ – Tuần 1
 
 - Sinh viên: Võ Nguyễn Nhựt Minh – MSSV 170124086
-- Giảng viên hướng dẫn: [Họ tên GVHD]
+- Giảng viên hướng dẫn: TS. Nguyễn Nhứt Lam
 - Thời gian: [từ ngày .. đến ngày ..]
 
 ## Công việc đã làm
