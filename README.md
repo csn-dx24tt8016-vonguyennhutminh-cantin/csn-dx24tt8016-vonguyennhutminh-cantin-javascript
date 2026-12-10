@@ -1,6 +1,6 @@
 # Quản Lý Thực Đơn Căn Tin Trường v1.0.0
 
-> Website lên và công bố thực đơn căn tin theo tuần
+> Website quản lý thực đơn căn tin: Angular, Node.js (Express), MySQL
 
 ## 1. Thông tin đồ án
 
@@ -18,7 +18,7 @@
 | Số điện thoại | 0933031519 |
 | Repository | [Repo đồ án](https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs) |
 | Bản chạy thử | [Xem website](https://csn-dx24tt8016-vonguyennhutminh-cantin.github.io/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs/src/) |
-| Trạng thái | Đã hoàn thành bản mẫu giao diện, dữ liệu lưu trên trình duyệt |
+| Trạng thái | Đang thực hiện: hoàn thiện báo cáo và kiểm thử phân quyền |
 
 ## 2. Giới thiệu
 
@@ -26,21 +26,29 @@ Website giúp nhân viên căn tin lên thực đơn theo tuần và giúp học
 
 ## 3. Chức năng
 
-- Xem thực đơn theo tuần (Thứ 2 đến Thứ 7), chia theo bữa sáng, trưa, xế
-- Thêm, sửa, xóa món (tên, giá, bữa, ghi chú dị ứng hoặc món chay)
-- Sao chép thực đơn từ tuần trước
-- Chế độ học sinh (chỉ xem)
-- In thực đơn
+- Quản lý danh sách món ăn, thức uống và giá bán; phân loại theo nhóm và buổi phục vụ
+- Hiển thị thực đơn theo từng ngày trong tuần (Thứ 2 đến Thứ 7), chia theo bữa sáng, trưa, xế
+- Tìm kiếm, lọc và xem chi tiết món ăn
+- Cập nhật tình trạng còn hoặc hết món (STAFF, ADMIN)
+- Tổng hợp các món được quan tâm nhiều (theo lượt xem và đánh giá)
+- Đăng ký, đăng nhập bằng JWT; phân quyền 3 vai trò: ADMIN, STAFF, USER
+- STAFF: thêm, sửa món; lên thực đơn; sao chép thực đơn từ tuần trước
+- ADMIN: xóa món, phân công nhân viên, quản lý người dùng và phân quyền
+- USER: đánh giá món (1 đến 5 sao)
+- Sao lưu và phục hồi website, cơ sở dữ liệu (tập lệnh trong thư mục `setup/`)
+- In thực đơn tuần
 
 ## 4. Công nghệ
 
-HTML5, CSS3, JavaScript. Dữ liệu lưu bằng localStorage. [Cập nhật nếu thêm backend hoặc cơ sở dữ liệu.]
+Angular (giao diện), Node.js với Express (API REST), MySQL (cơ sở dữ liệu), JSON Web Token, bcrypt, Postman (kiểm thử API).
 
 ## 5. Cách chạy
 
-1. Tải mã nguồn: `git clone https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs.git`
-2. Mở file `src/index.html` bằng trình duyệt.
-3. Hoặc xem bản chạy thử trực tuyến tại link ở mục 1.
+1. Cài Node.js, MySQL; tạo cơ sở dữ liệu `canteen`.
+2. Tải mã nguồn: `git clone https://github.com/csn-dx24tt8016-vonguyennhutminh-cantin/csn-dx24tt8016-vonguyennhutminh-cantin-nodejs.git`
+3. Chạy tập lệnh SQL trong thư mục `setup/` để tạo bảng và dữ liệu mẫu.
+4. Vào `src/backend`, sao chép `.env.example` thành `.env` và điền thông tin kết nối, rồi chạy `npm install` và `npm start`.
+5. Vào `src/frontend`, chạy `npm install` và `ng serve`, rồi mở địa chỉ Angular thông báo (mặc định http://localhost:4200).
 
 ## 6. Cấu trúc thư mục
 
